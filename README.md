@@ -9,7 +9,7 @@ CLI em Python para automatizar a criacao, validacao da qualidade e execucao isol
 * Docker
 
 ```bash
-git clone [https://github.com/ricardofalcao2007/PES-Projeto.git](https://github.com/ricardofalcao2007/PES-Projeto.git)
+git clone https://github.com/ricardofalcao2007/PES-Projeto.git
 cd PES-Projeto
 python3 -m venv .venv
 source .venv/bin/activate
