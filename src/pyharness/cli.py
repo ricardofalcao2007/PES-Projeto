@@ -45,9 +45,12 @@ def init(project_name: str, target_dir: Path | None = None) -> None:
     )
 
     # 2. Gerar código inicial com contratos e testes unitários
+    (project_path / "src" / "app").mkdir(parents=True, exist_ok=True)
+    (project_path / "tests" / "unit").mkdir(parents=True, exist_ok=True)
+    (project_path / "tests" / "integration").mkdir(parents=True, exist_ok=True)
     (project_path / "src" / "app" / "__init__.py").touch()
     (project_path / "src" / "app" / "core.py").write_text(
-        "import icontract\n\n"
+        "import icontract\n\n\n"
         '@icontract.require(lambda b: b != 0, "O divisor não pode ser zero")\n'
         "@icontract.ensure(lambda a, b, result: abs(result * b - a) < 1e-9)\n"
         "def safe_divide(a: float, b: float) -> float:\n"
@@ -58,9 +61,9 @@ def init(project_name: str, target_dir: Path | None = None) -> None:
     (project_path / "tests" / "unit" / "test_core.py").write_text(
         "import icontract\n"
         "import pytest\n\n"
-        "from app.core import safe_divide\n\n"
+        "from app.core import safe_divide\n\n\n"
         "def test_safe_divide_valid() -> None:\n"
-        "    assert safe_divide(10.0, 2.0) == 5.0\n\n"
+        "    assert safe_divide(10.0, 2.0) == 5.0\n\n\n"
         "def test_safe_divide_zero_violation() -> None:\n"
         "    with pytest.raises(icontract.ViolationError):\n"
         "        safe_divide(10.0, 0.0)\n",
