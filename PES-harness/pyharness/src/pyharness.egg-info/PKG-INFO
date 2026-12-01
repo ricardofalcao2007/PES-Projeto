@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: pyharness
+Version: 0.1.0
+Summary: Harness de Engenharia de Software para projetos Python e Agentes IA
+Requires-Python: >=3.11
+Requires-Dist: typer>=0.12.0
+Requires-Dist: jinja2>=3.1.0
+Requires-Dist: rich>=13.7.0
+Provides-Extra: dev
+Requires-Dist: ruff>=0.6.0; extra == "dev"
+Requires-Dist: mypy>=1.11.0; extra == "dev"
+Requires-Dist: pytest>=8.3.0; extra == "dev"
+Requires-Dist: pytest-cov>=5.0.0; extra == "dev"
+Requires-Dist: pytest-benchmark>=4.0.0; extra == "dev"
+Requires-Dist: pre-commit>=3.8.0; extra == "dev"
+Requires-Dist: radon>=6.0.1; extra == "dev"
+Requires-Dist: icontract>=2.6.6; extra == "dev"
