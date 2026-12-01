@@ -110,7 +110,7 @@ def doctor(project_dir: Path | None = None) -> None:
 
     for name, cmd in checks:
         console.print(f"\n[bold cyan]>>> A executar: {name}[/bold cyan]")
-        result = subprocess.run(cmd, cwd=target)
+        result = subprocess.run(cmd, check=False, cwd=target)
         if result.returncode != 0:
             console.print(f"[bold red]Falha em {name}![/bold red]")
             raise typer.Exit(code=result.returncode)
