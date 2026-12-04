@@ -149,7 +149,7 @@ def init(project_name: str, target_dir: Path | None = None) -> None:
         "import pytest\n\n"
         "from app.core import safe_divide\n\n\n"
         "def test_safe_divide_valid() -> None:\n"
-        "    assert safe_divide(10.0, 2.0) == 5.0\n\n"
+        "    assert safe_divide(10.0, 2.0) == 5.0\n\n\n"
         "def test_safe_divide_zero_violation() -> None:\n"
         "    with pytest.raises(icontract.ViolationError):\n"
         "        safe_divide(10.0, 0.0)\n",
