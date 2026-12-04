@@ -157,6 +157,7 @@ pyharness adr "Usar FastAPI"
 meu-servico/
 ├── .github/workflows/ci.yml      # CI/CD (lint, tipos, testes, build Docker)
 ├── .pre-commit-config.yaml       # hooks: ruff, ruff-format, higiene de ficheiros
+├── .dockerignore                 # exclui .venv, .git e caches do contexto Docker
 ├── .gitignore
 ├── AGENTS.md                     # regras operacionais para agentes de IA
 ├── Dockerfile                    # sandbox (python:3.12-slim, utilizador não-root)
@@ -166,9 +167,12 @@ meu-servico/
 ├── src/app/
 │   ├── __init__.py
 │   └── core.py                   # exemplo com contratos icontract
-└── tests/unit/
-    ├── __init__.py
-    └── test_core.py
+└── tests/
+    ├── integration/
+    │   └── __init__.py
+    └── unit/
+        ├── __init__.py
+        └── test_core.py
 ```
 
 O ficheiro `core.py` gerado demonstra *Design by Contract*:
@@ -256,7 +260,6 @@ Disponíveis em cada projeto gerado:
 | `make sandbox-build` | Constrói a imagem Docker |
 | `make sandbox-check` | Corre `pytest` no contentor, sem rede |
 
-> **Nota:** `make test` referencia `tests/integration`, pasta que o `init` ainda não cria. Crie-a (por exemplo com um `__init__.py`) antes de usar este alvo.
 
 ## Integração contínua
 

@@ -1,7 +1,7 @@
 # Arquitetura Tecnica da pyharness
 
 ## 1. Visao Geral
-* **Plano de Controlo (`pyharness` CLI):** comandos `init` (scaffolding deterministico) e `doctor` (orquestracao de qualidade).
+* **Plano de Controlo (`pyharness` CLI):** comandos `init` (scaffolding deterministico), `doctor` (orquestracao de qualidade), `fix`, `commit`, `sandbox`, `profile` e `adr`.
 * **Plano de Execucao (Template Base):** ficheiros `AGENTS.md`, `Dockerfile`, `Makefile`, `pyproject.toml` e workflows CI injetados em cada novo projeto.
 
 ## 2. Estrategia de Verificacao Hibrida
