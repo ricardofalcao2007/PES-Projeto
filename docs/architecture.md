@@ -16,3 +16,10 @@ O `Dockerfile` usa `python:3.12-slim` com utilizador nao-`root` (`agentuser`). O
 * Contratos `icontract` verificados apenas nos caminhos exercitados pelos testes.
 * Isolamento em contentor requer Docker ou Podman ativo no sistema anfitriao.
 * Focado exclusivamente no ecossistema Python (>= 3.11).
+
+## 5. Entrega Contínua (CD)
+O pyharness gera projetos genéricos, sem um destino de deployment conhecido. O pipeline
+gerado valida a qualidade e constrói a imagem Docker em cada push, o que garante que
+o artefacto é sempre construível. Não inclui publicação em registos nem deploy, porque
+isso depende do contexto de cada projeto (cloud, registo, credenciais). O workflow
+já reage a tags `v*`, pelo que pode ser estendido com um job de publicação.

@@ -28,8 +28,6 @@ py-cpuinfo2==10.1.1
 pydantic==2.14.4
 pydantic_core==2.50.5
 Pygments==2.21.0
-# Editable Git install with no remote (pyharness==0.1.0)
--e /Users/ricardofalcao/Desktop/pyharness
 pytest==9.2.0
 pytest-benchmark==5.3.1
 pytest-cov==7.1.0

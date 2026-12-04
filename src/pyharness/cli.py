@@ -141,6 +141,9 @@ def init(project_name: str, target_dir: Path | None = None) -> None:
     unit_tests_dir = project_path / "tests" / "unit"
     unit_tests_dir.mkdir(parents=True, exist_ok=True)
     (project_path / "tests" / "unit" / "__init__.py").touch()
+    integration_dir = project_path / "tests" / "integration"
+    integration_dir.mkdir(parents=True, exist_ok=True)
+    (integration_dir / "__init__.py").touch()
     (project_path / "tests" / "unit" / "test_core.py").write_text(
         "import icontract\n"
         "import pytest\n\n"
@@ -308,8 +311,8 @@ def adr(title: str, project_dir: Path | None = None) -> None:
     adr_dir = target / "docs" / "adr"
     adr_dir.mkdir(parents=True, exist_ok=True)
 
-    existing = sorted(adr_dir.glob("[0-9][0-9][0-9][0-9]-*.md"))
-    num_str = f"{len(existing) + 1:04d}"
+    existing = sorted(adr_dir.glob("[0-9][0-9][0-9]-*.md"))
+    num_str = f"{len(existing) + 1:03d}"
     slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") or "decisao"
     file_path = adr_dir / f"{num_str}-{slug}.md"
 

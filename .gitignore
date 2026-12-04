@@ -2,3 +2,10 @@
 __pycache__/
 *.egg-info/
 .DS_Store
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+*.py[cod]
+profile_report.txt

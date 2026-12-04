@@ -110,7 +110,7 @@ make sandbox-check
 | `pyharness commit "<mensagem>" [--project-dir DIR]` | Valida a mensagem, corre o `doctor` e, se passar, faz `git add -A` + `git commit`. |
 | `pyharness sandbox [--project-dir DIR] [--cmd "pytest"]` | Constrói a imagem Docker e corre o comando com `--network none`. |
 | `pyharness profile [--project-dir DIR]` | Corre `cProfile` sobre `tests/unit` e guarda `profile_report.txt`. |
-| `pyharness adr "<título>" [--project-dir DIR]` | Cria `docs/adr/NNNN-titulo.md` a partir de um modelo. |
+| `pyharness adr "<título>" [--project-dir DIR]` | Cria `docs/adr/NNN-titulo.md` a partir de um modelo. |
 
 Quando `--project-dir` / `--target-dir` não é indicado, é usada a pasta atual.
 
@@ -148,7 +148,7 @@ pyharness commit "mensagem sem prefixo"                     # rejeitada
 
 ```bash
 pyharness adr "Usar FastAPI"
-# -> docs/adr/0001-usar-fastapi.md
+# -> docs/adr/001-usar-fastapi.md
 ```
 
 ## O que é gerado pelo `init`

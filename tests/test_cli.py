@@ -31,6 +31,7 @@ def test_init_creates_expected_structure(mock_run: MagicMock, tmp_path: Path) ->
         "src/app/core.py",
         "tests/unit/__init__.py",
         "tests/unit/test_core.py",
+        "tests/integration/__init__.py",
     ]
     for rel_path in expected_files:
         assert (project_dir / rel_path).is_file(), f"Ficheiro em falta: {rel_path}"
@@ -185,8 +186,8 @@ def test_adr_creates_sequential_numbered_files(tmp_path: Path) -> None:
     assert res1.exit_code == 0
     assert res2.exit_code == 0
 
-    adr1 = tmp_path / "docs" / "adr" / "0001-usar-fastapi.md"
-    adr2 = tmp_path / "docs" / "adr" / "0002-adotar-postgresql.md"
+    adr1 = tmp_path / "docs" / "adr" / "001-usar-fastapi.md"
+    adr2 = tmp_path / "docs" / "adr" / "002-adotar-postgresql.md"
     assert adr1.is_file()
     assert adr2.is_file()
-    assert "# 0001. Usar FastAPI" in adr1.read_text(encoding="utf-8")
+    assert "# 001. Usar FastAPI" in adr1.read_text(encoding="utf-8")

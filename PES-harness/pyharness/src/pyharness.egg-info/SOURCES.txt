@@ -1,8 +1,0 @@
-pyproject.toml
-src/pyharness/__init__.py
-src/pyharness.egg-info/PKG-INFO
-src/pyharness.egg-info/SOURCES.txt
-src/pyharness.egg-info/dependency_links.txt
-src/pyharness.egg-info/entry_points.txt
-src/pyharness.egg-info/requires.txt
-src/pyharness.egg-info/top_level.txt
