@@ -127,7 +127,8 @@ def init(project_name: str, target_dir: Path | None = None) -> None:
         f"[tool.ruff.lint.mccabe]\nmax-complexity = 10\n",
         encoding="utf-8",
     )
-
+    app_dir = project_path / "src" / "app"
+    app_dir.mkdir(parents=True, exist_ok=True)
     (project_path / "src" / "app" / "__init__.py").touch()
     (project_path / "src" / "app" / "core.py").write_text(
         "import icontract\n\n\n"
@@ -137,6 +138,8 @@ def init(project_name: str, target_dir: Path | None = None) -> None:
         "    return a / b\n",
         encoding="utf-8",
     )
+    unit_tests_dir = project_path / "tests" / "unit"
+    unit_tests_dir.mkdir(parents=True, exist_ok=True)
     (project_path / "tests" / "unit" / "__init__.py").touch()
     (project_path / "tests" / "unit" / "test_core.py").write_text(
         "import icontract\n"
